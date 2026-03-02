@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "js_revive"
+version = "0.1.0"
+description = "Deobfuscate JavaScript string-array lookup patterns"
+requires-python = ">=3.10"
+dependencies = [
+    "tree-sitter>=0.23",
+    "tree-sitter-javascript>=0.23",
+]
+
+[project.optional-dependencies]
+v8 = ["py_mini_racer>=0.12"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+js_revive = "js_revive.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["js_revive*"]

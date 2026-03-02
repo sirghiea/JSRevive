@@ -1,0 +1,45 @@
+.output-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-action {
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-action:hover {
+  background: var(--border);
+  color: var(--text-primary);
+}
+
+.btn-download {
+  background: var(--accent);
+  color: var(--bg-primary);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.btn-download:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.output-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.output-code {
+  color: var(--text-primary);
+}

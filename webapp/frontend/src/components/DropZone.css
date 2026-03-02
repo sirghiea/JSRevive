@@ -1,0 +1,44 @@
+.dropzone.empty {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dropzone.dragging {
+  background: rgba(122, 162, 247, 0.08);
+  outline: 2px dashed var(--accent);
+  outline-offset: -4px;
+}
+
+.dropzone-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.dropzone-icon {
+  opacity: 0.5;
+}
+
+.dropzone-text {
+  font-size: 14px;
+}
+
+.dropzone-subtext {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.code-view {
+  padding: 16px;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: var(--text-secondary);
+  font-family: inherit;
+}
