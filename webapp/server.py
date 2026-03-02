@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sys
 import os
+import subprocess
 import time
 import uuid
 import traceback
@@ -101,6 +102,31 @@ def deobfuscate():
     except Exception as e:
         traceback.print_exc()
         return jsonify({"error": str(e)}), 500
+
+
+@app.route("/api/format", methods=["POST"])
+def format_code():
+    """Beautify JavaScript code using js-beautify."""
+    data = request.get_json()
+    if not data or "code" not in data:
+        return jsonify({"error": "No code provided"}), 400
+
+    code = data["code"]
+    try:
+        result = subprocess.run(
+            ["npx", "js-beautify", "--type", "js", "-"],
+            input=code,
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
+        if result.returncode != 0:
+            return jsonify({"error": f"Formatting failed: {result.stderr.strip()}"}), 500
+        return jsonify({"formatted": result.stdout})
+    except FileNotFoundError:
+        return jsonify({"error": "npx not found. Install Node.js to use formatting."}), 500
+    except subprocess.TimeoutExpired:
+        return jsonify({"error": "Formatting timed out"}), 500
 
 
 @app.route("/api/history", methods=["GET"])

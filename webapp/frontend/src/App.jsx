@@ -137,6 +137,7 @@ export default function App() {
           <OutputPanel
             code={outputCode}
             filename={filename}
+            onCodeUpdate={setOutputCode}
           />
         </div>
       </div>
